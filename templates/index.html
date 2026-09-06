@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }} - {{ app_subtitle }}</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+<script>
+  // Apply saved theme before paint to avoid a flash of the wrong theme.
+  (function () {
+    try {
+      var saved = localStorage.getItem('meetmind_theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-name">🎙️ MeetMind AI</span>
+      <span class="brand-sub">{{ app_subtitle }}</span>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <button class="nav-item" data-route="dashboard"><span class="icon">📊</span> Dashboard</button>
+      <button class="nav-item" data-route="record"><span class="icon">🎙️</span> Record</button>
+      <button class="nav-item" data-route="upload"><span class="icon">⬆️</span> Upload</button>
+      <button class="nav-item" data-route="meetings"><span class="icon">🗂️</span> Meetings</button>
+      <button class="nav-item" data-route="action-items"><span class="icon">✅</span> Action Items</button>
+      <button class="nav-item" data-route="decisions"><span class="icon">📌</span> Decisions</button>
+      <button class="nav-item" data-route="ask-ai"><span class="icon">💬</span> Ask AI</button>
+      <button class="nav-item" data-route="reports"><span class="icon">📄</span> Reports</button>
+      <button class="nav-item" data-route="ai-providers"><span class="icon">🤖</span> AI Providers</button>
+      <button class="nav-item" data-route="settings"><span class="icon">⚙️</span> Settings</button>
+    </nav>
+    <div class="sidebar-footer">
+      MeetMind AI v1.0<br>by {{ app_author }}
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="flex-gap">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <span class="topbar-title" id="topbar-title">Dashboard</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-icon btn-ghost" id="theme-toggle" title="Toggle light/dark mode">🌓</button>
+      </div>
+    </header>
+    <main class="content" id="app-content">
+      <div class="loading-block"><span class="spinner"></span> Loading MeetMind AI...</div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/ui.js"></script>
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/recorder.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

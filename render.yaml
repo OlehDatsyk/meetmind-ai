@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: meetmind-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PRIMARY_AI_PROVIDER
+        value: automatic
+      - key: DATABASE_URL
+        value: sqlite:///./data/meetmind.db
+      - key: UPLOAD_DIR
+        value: data/uploads
+      - key: MAX_AUDIO_UPLOAD_MB
+        value: "25"
+      - key: TRANSCRIPTION_MODEL
+        value: whisper-1
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-haiku-20241022
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      # Set these in the Render dashboard (Environment tab) - never commit real keys:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
