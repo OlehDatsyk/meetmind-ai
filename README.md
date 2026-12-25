@@ -214,3 +214,7 @@ meetmind-ai/
 ---
 
 Built by **Oleh Datsyk** as a portfolio demonstration of applied AI engineering and full-stack development.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
